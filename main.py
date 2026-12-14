@@ -113,6 +113,8 @@ def solve_one(n, adj):
             nonlocal best
             order = []
             colors = []
+            oappend = order.append
+            cappend = colors.append
             col = 0
             pp = p
             while pp:
@@ -121,8 +123,8 @@ def solve_one(n, adj):
                 while avail:
                     b = avail & -avail
                     v = b.bit_length() - 1
-                    order.append(v)
-                    colors.append(col)
+                    oappend(v)
+                    cappend(col)
                     pp &= ~b
                     avail &= ~b
                     avail &= ~comp[v]
